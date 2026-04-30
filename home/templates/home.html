@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCOS — Broadcasting Corporation of Oyo State</title>
+    <meta name="description" content="Broadcasting Corporation of Oyo State — Radio & TV par excellence. Advertise with BCOS and reach millions across Oyo State.">
+    <meta property="og:title" content="BCOS — Broadcasting Corporation of Oyo State">
+    <meta property="og:description" content="Connect your business to Oyo State with BCOS Radio & Television.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #facc15;
+            --gold-light: #fde68a;
+            --dark: #020617;
+            --dark2: #0f172a;
+            --dark3: #1e293b;
+        }
+
+        * { scroll-behavior: smooth; }
+
+        body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: #fff; }
+        .logo-font { font-family: 'Cormorant Garamond', serif; }
+
+        /* HERO */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(2,6,23,0.92) 0%, rgba(15,23,42,0.85) 100%),
+                        url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1600&q=80') center/cover no-repeat;
+        }
+
+        /* NAV */
+        .nav-glass {
+            background: rgba(2,6,23,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(250,204,21,0.15);
+        }
+
+        /* TICKER */
+        .ticker-wrap { overflow: hidden; background: var(--gold); }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker 30s linear infinite;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* STATS */
+        .stat-card {
+            border: 1px solid rgba(250,204,21,0.2);
+            background: rgba(250,204,21,0.04);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            border-color: rgba(250,204,21,0.5);
+            background: rgba(250,204,21,0.08);
+            transform: translateY(-4px);
+        }
+
+        /* PLATFORM CARDS */
+        .platform-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(250,204,21,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .platform-card:hover { transform: translateY(-6px); border-color: rgba(250,204,21,0.4); }
+        .platform-card:hover::before { opacity: 1; }
+
+        /* SOLUTION CARDS */
+        .solution-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .solution-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-color: #facc15; }
+
+        /* TESTIMONIAL */
+        .testimonial-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover { transform: translateY(-4px); border-color: rgba(250,204,21,0.3); }
+
+        /* NAV LINKS */
+        .nav-link { transition: color 0.2s; position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-link:hover { color: #facc15; }
+        .nav-link:hover::after { width: 100%; }
+
+        /* MOBILE NAV */
+        #mobile-menu {
+            display: none;
+            background: rgba(2,6,23,0.97);
+            backdrop-filter: blur(20px);
+        }
+        #mobile-menu.open { display: block; }
+
+        /* WHATSAPP PULSE */
+        .wa-btn::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: rgba(34,197,94,0.3);
+            animation: pulse-ring 2s ease-out infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* FORM */
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border-radius: 0.875rem;
+            border: 1.5px solid #e2e8f0;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            color: #1e293b;
+        }
+        .form-input:focus { border-color: #facc15; box-shadow: 0 0 0 3px rgba(250,204,21,0.15); }
+
+        /* SUCCESS TOAST */
+        #toast {
+            position: fixed;
+            bottom: 6rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #16a34a;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 9999;
+            white-space: nowrap;
+        }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* BACK TO TOP */
+        #back-to-top {
+            position: fixed;
+            bottom: 7rem;
+            right: 2rem;
+            background: var(--dark3);
+            border: 1px solid rgba(250,204,21,0.3);
+            color: var(--gold);
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 40;
+        }
+        #back-to-top.visible { opacity: 1; pointer-events: all; }
+        #back-to-top:hover { background: var(--gold); color: var(--dark); }
+
+        /* HERO FADE IN */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up-1 { animation: fadeUp 0.7s ease forwards; }
+        .fade-up-2 { animation: fadeUp 0.7s 0.2s ease both; }
+        .fade-up-3 { animation: fadeUp 0.7s 0.4s ease both; }
+        .fade-up-4 { animation: fadeUp 0.7s 0.6s ease both; }
+        .fade-up-5 { animation: fadeUp 0.7s 0.8s ease both; }
+    </style>
+</head>
+<body>
+
+<!-- NEWS TICKER -->
+<div class="ticker-wrap py-2">
+    <div class="ticker-track text-slate-950 font-semibold text-sm">
+        <span class="px-12">📡 BCOS FM 105.9 — Live Now &nbsp;•&nbsp; Advertise on Oyo State's #1 Media Platform &nbsp;•&nbsp; TV Slots Available — Book Today &nbsp;•&nbsp; 40+ Years of Broadcasting Excellence &nbsp;•&nbsp; Reach 5M+ Listeners Weekly &nbsp;•&nbsp; Digital + Radio + TV Combo Packages Now Available &nbsp;•&nbsp;</span>
+        <span class="px-12">📡 BCOS FM 105.9 — Live Now &nbsp;•&nbsp; Advertise on Oyo State's #1 Media Platform &nbsp;•&nbsp; TV Slots Available — Book Today &nbsp;•&nbsp; 40+ Years of Broadcasting Excellence &nbsp;•&nbsp; Reach 5M+ Listeners Weekly &nbsp;•&nbsp; Digital + Radio + TV Combo Packages Now Available &nbsp;•&nbsp;</span>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav-glass sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-11 h-11 bg-yellow-400 rounded-xl flex items-center justify-center text-2xl font-bold text-slate-950 shadow-lg">
+                📡
+            </div>
+            <div>
+                <h1 class="logo-font text-3xl font-bold tracking-tight leading-none">BCOS</h1>
+                <p class="text-[10px] text-yellow-400 tracking-[3px] uppercase">Oyo State</p>
+            </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#platforms" class="nav-link">Platforms</a>
+            <a href="#solutions" class="nav-link">Solutions</a>
+            <a href="#success" class="nav-link">Success Stories</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a href="https://wa.me/2348039432707?text=Hello%20BCOS%2C%20I%20want%20to%20advertise%20with%20you."
+               target="_blank" rel="noopener"
+               class="hidden md:flex bg-yellow-400 hover:bg-amber-300 text-slate-950 font-semibold px-5 py-2.5 rounded-full items-center gap-2 text-sm transition">
+                <i class="fab fa-whatsapp text-lg"></i> Advertise Now
+            </a>
+            <button id="menu-toggle" class="md:hidden text-white p-2 rounded-lg border border-slate-700" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu">
+        <div class="px-6 py-6 flex flex-col gap-5 text-base font-medium border-t border-slate-800">
+            <a href="#about" class="nav-link" onclick="closeMobileMenu()">About</a>
+            <a href="#platforms" class="nav-link" onclick="closeMobileMenu()">Platforms</a>
+            <a href="#solutions" class="nav-link" onclick="closeMobileMenu()">Solutions</a>
+            <a href="#success" class="nav-link" onclick="closeMobileMenu()">Success Stories</a>
+            <a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contact</a>
+            <a href="https://wa.me/2348039432707?text=Hello%20BCOS%2C%20I%20want%20to%20advertise%20with%20you."
+               target="_blank" rel="noopener"
+               class="bg-yellow-400 text-slate-950 font-bold px-5 py-3 rounded-full flex items-center gap-2 w-fit">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg min-h-screen flex items-center">
+    <div class="max-w-5xl mx-auto px-6 text-center py-24">
+        <div class="fade-up-1 inline-flex bg-white/10 backdrop-blur-md text-yellow-300 text-sm font-medium px-6 py-2.5 rounded-full mb-8 border border-yellow-400/20">
+            📻 Broadcasting Excellence Since 1978
+        </div>
+        <h1 class="fade-up-2 logo-font text-6xl md:text-8xl font-bold leading-[1.05] mb-6">
+            Your Message.<br>Your Reach.<br>
+            <span class="text-yellow-400">Your Success.</span>
+        </h1>
+        <p class="fade-up-3 text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Oyo State's most trusted Radio & TV network. Reach millions of listeners and viewers who trust BCOS.
+        </p>
+        <div class="fade-up-4 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#contact" class="bg-yellow-400 hover:bg-amber-300 text-slate-950 font-bold text-lg px-10 py-4 rounded-full transition">
+                Advertise With Us
+            </a>
+            <a href="https://wa.me/2348012345678?text=Hello%20BCOS%2C%20I%20want%20to%20partner%20with%20you."
+               target="_blank" rel="noopener"
+               class="border-2 border-white hover:bg-white hover:text-slate-950 font-bold text-lg px-10 py-4 rounded-full flex items-center justify-center gap-2 transition">
+                <i class="fab fa-whatsapp"></i> WhatsApp Us
+            </a>
+        </div>
+        <p class="fade-up-5 mt-12 text-slate-400 text-sm flex items-center justify-center gap-2">
+            <i class="fas fa-map-marker-alt text-yellow-400"></i>
+            Ibadan, Oyo State, Nigeria
+        </p>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="py-16 bg-slate-950 border-y border-slate-800">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="stat-card rounded-2xl p-6 reveal">
+            <p class="logo-font text-5xl font-bold text-yellow-400">47+</p>
+            <p class="text-slate-400 text-sm mt-1">Years on Air</p>
+        </div>
+        <div class="stat-card rounded-2xl p-6 reveal">
+            <p class="logo-font text-5xl font-bold text-yellow-400">5M+</p>
+            <p class="text-slate-400 text-sm mt-1">Weekly Listeners</p>
+        </div>
+        <div class="stat-card rounded-2xl p-6 reveal">
+            <p class="logo-font text-5xl font-bold text-yellow-400">2</p>
+            <p class="text-slate-400 text-sm mt-1">FM Frequencies</p>
+        </div>
+        <div class="stat-card rounded-2xl p-6 reveal">
+            <p class="logo-font text-5xl font-bold text-yellow-400">#1</p>
+            <p class="text-slate-400 text-sm mt-1">in Southwest Nigeria</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 bg-white text-slate-950">
+    <div class="max-w-4xl mx-auto px-6 text-center reveal">
+        <p class="text-yellow-500 font-semibold text-sm tracking-widest uppercase mb-3">Who We Are</p>
+        <h2 class="logo-font text-5xl md:text-6xl font-bold mb-6">The Voice of Oyo State</h2>
+        <p class="text-xl text-slate-600 leading-relaxed">
+            For over four decades, BCOS has been the most trusted and influential media house in Southwest Nigeria.
+            We deliver accurate news, engaging content, and powerful advertising platforms that drive real, measurable business growth for brands across Oyo State and beyond.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <span class="bg-yellow-50 text-yellow-700 border border-yellow-200 px-5 py-2 rounded-full font-medium">📍 Ibadan-Based</span>
+            <span class="bg-yellow-50 text-yellow-700 border border-yellow-200 px-5 py-2 rounded-full font-medium">📻 FM Radio</span>
+            <span class="bg-yellow-50 text-yellow-700 border border-yellow-200 px-5 py-2 rounded-full font-medium">📺 Television</span>
+            <span class="bg-yellow-50 text-yellow-700 border border-yellow-200 px-5 py-2 rounded-full font-medium">🌐 Digital</span>
+        </div>
+    </div>
+</section>
+
+<!-- PLATFORMS -->
+<section id="platforms" class="py-24 bg-slate-900">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <p class="text-yellow-400 font-semibold text-sm tracking-widest uppercase mb-3">Our Reach</p>
+            <h2 class="logo-font text-5xl md:text-6xl font-bold">Our Platforms</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="platform-card rounded-3xl p-10 reveal">
+                <div class="text-5xl mb-5">📻</div>
+                <h3 class="logo-font text-3xl font-bold mb-3">BCOS Radio</h3>
+                <p class="text-slate-400 text-lg mb-4">105.9 FM & 98.5 FM — reaching every corner of Oyo State with news, entertainment, and powerful adverts.</p>
+                <ul class="text-slate-400 text-sm space-y-2">
+                    <li><i class="fas fa-check text-yellow-400 mr-2"></i> Peak-hour prime spots available</li>
+                    <li><i class="fas fa-check text-yellow-400 mr-2"></i> Jingle production support</li>
+                    <li><i class="fas fa-check text-yellow-400 mr-2"></i> Massive daily listener reach</li>
+                </ul>
+            </div>
+            <div class="platform-card rounded-3xl p-10 reveal">
+                <div class="text-5xl mb-5">📺</div>
+                <h3 class="logo-font text-3xl font-bold mb-3">BCOS Television</h3>
+                <p class="text-slate-400 text-lg mb-4">Channel 7 & Digital TV — visual storytelling that commands attention and builds brand authority.</p>
+                <ul class="text-slate-400 text-sm space-y-2">
+                    <li><i class="fas fa-check text-yellow-400 mr-2"></i> Prime-time commercial slots</li>
+                    <li><i class="fas fa-check text-yellow-400 mr-2"></i> Sponsored show segments</li>
+                    <li><i class="fas fa-check text-yellow-400 mr-2"></i> HD broadcast quality</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions" class="py-24 bg-white text-slate-950">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <p class="text-yellow-500 font-semibold text-sm tracking-widest uppercase mb-3">Grow Faster</p>
+            <h2 class="logo-font text-5xl md:text-6xl font-bold mb-3">Smart Solutions for Smart Businesses</h2>
+            <p class="text-slate-500 text-xl">Targeted radio & TV advertising that delivers results</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="solution-card reveal">
+                <i class="fas fa-bullhorn text-5xl text-yellow-400 mb-5"></i>
+                <h4 class="font-bold text-2xl mb-3">Radio Campaigns</h4>
+                <p class="text-slate-500">Mass reach across Oyo State with high listener engagement and proven ROI.</p>
+            </div>
+            <div class="solution-card reveal">
+                <i class="fas fa-tv text-5xl text-yellow-400 mb-5"></i>
+                <h4 class="font-bold text-2xl mb-3">TV Commercials</h4>
+                <p class="text-slate-500">Premium visual advertising that builds instant brand trust and recognition.</p>
+            </div>
+            <div class="solution-card reveal">
+                <i class="fas fa-chart-line text-5xl text-yellow-400 mb-5"></i>
+                <h4 class="font-bold text-2xl mb-3">Combo Packages</h4>
+                <p class="text-slate-500">Digital + Radio + TV multi-platform campaigns for maximum impact and coverage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="success" class="py-24 bg-slate-900">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <p class="text-yellow-400 font-semibold text-sm tracking-widest uppercase mb-3">Social Proof</p>
+            <h2 class="logo-font text-5xl md:text-6xl font-bold">Businesses That Trust BCOS</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="testimonial-card p-8 rounded-3xl reveal">
+                <div class="flex mb-4">
+                    <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="italic text-slate-300 leading-relaxed">"BCOS helped us increase our customer base by over 300% in just 3 months. Incredible reach."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold">O</div>
+                    <div>
+                        <p class="font-semibold text-sm">MD, Oyo King Foods</p>
+                        <p class="text-slate-500 text-xs">Ibadan, Oyo State</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card p-8 rounded-3xl reveal">
+                <div class="flex mb-4">
+                    <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="italic text-slate-300 leading-relaxed">"The response from our TV campaign was overwhelming. Best advertising decision we ever made."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold">I</div>
+                    <div>
+                        <p class="font-semibold text-sm">CEO, Ibadan Realty Ltd</p>
+                        <p class="text-slate-500 text-xs">Ibadan, Oyo State</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card p-8 rounded-3xl reveal">
+                <div class="flex mb-4">
+                    <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i>
+                </div>
+                <p class="italic text-slate-300 leading-relaxed">"Professional, efficient, and results-driven. BCOS is in a class of its own in Southwest Nigeria."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-yellow-400/20 flex items-center justify-center text-yellow-400 font-bold">T</div>
+                    <div>
+                        <p class="font-semibold text-sm">Founder, TechNova Nigeria</p>
+                        <p class="text-slate-500 text-xs">Lagos / Ibadan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-950">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <h2 class="logo-font text-5xl md:text-6xl font-bold mb-3">Ready to Amplify Your Business?</h2>
+            <p class="text-xl text-amber-900">Let BCOS broadcast your success story to Oyo State and beyond.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 items-start">
+            <!-- Contact Info -->
+            <div class="reveal space-y-6">
+                <div class="bg-white/30 backdrop-blur rounded-2xl p-6">
+                    <h3 class="font-bold text-xl mb-4">Contact Details</h3>
+                    <div class="space-y-3 text-sm">
+                        <a href="tel:+2348012345678" class="flex items-center gap-3 hover:text-white transition font-medium">
+                            <i class="fas fa-phone w-5"></i> +234 801 234 5678
+                        </a>
+                        <a href="mailto:advertising@bcos.ng" class="flex items-center gap-3 hover:text-white transition font-medium">
+                            <i class="fas fa-envelope w-5"></i> advertising@bcos.ng
+                        </a>
+                        <div class="flex items-start gap-3 font-medium">
+                            <i class="fas fa-map-marker-alt w-5 mt-0.5"></i>
+                            <span>Broadcasting House, Ibadan,<br>Oyo State, Nigeria</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/30 backdrop-blur rounded-2xl p-6">
+                    <h3 class="font-bold text-xl mb-4">Quick Chat</h3>
+                    <a href="https://wa.me/2348039432707?text=Hello%20BCOS%2C%20I%20would%20like%20to%20advertise%20with%20you."
+                       target="_blank" rel="noopener"
+                       class="flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-4 rounded-xl transition w-full justify-center">
+                        <i class="fab fa-whatsapp text-2xl"></i> Chat with Us on WhatsApp
+                    </a>
+                    <p class="text-xs text-amber-900 mt-3 text-center">Typically replies within minutes</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-white rounded-3xl p-8 shadow-2xl reveal">
+                <h3 class="font-bold text-xl mb-5 text-slate-800">Send a Message</h3>
+                <form id="contact-form" class="space-y-4" novalidate>
+                    <div>
+                        <input type="text" id="company" placeholder="Company Name *" class="form-input" required>
+                        <p class="error-msg text-red-500 text-xs mt-1 hidden">Please enter your company name.</p>
+                    </div>
+                    <div>
+                        <input type="tel" id="phone" placeholder="Phone Number *" class="form-input" required>
+                        <p class="error-msg text-red-500 text-xs mt-1 hidden">Please enter a valid phone number.</p>
+                    </div>
+                    <div>
+                        <input type="email" id="email" placeholder="Email Address" class="form-input">
+                    </div>
+                    <div>
+                        <select id="service" class="form-input bg-white">
+                            <option value="">Service Interested In...</option>
+                            <option value="radio">Radio Campaign</option>
+                            <option value="tv">TV Commercial</option>
+                            <option value="combo">Radio + TV Combo</option>
+                            <option value="digital">Digital Package</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <textarea id="message" placeholder="Tell us about your advertising needs *" rows="3" class="form-input" required></textarea>
+                        <p class="error-msg text-red-500 text-xs mt-1 hidden">Please describe your needs.</p>
+                    </div>
+                    <button type="submit" id="submit-btn"
+                        class="w-full bg-slate-950 text-white py-4 rounded-2xl font-bold text-lg hover:bg-slate-800 transition flex items-center justify-center gap-2">
+                        <span id="btn-text">Send Message</span>
+                        <i id="btn-icon" class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 py-14 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 bg-yellow-400 rounded-xl flex items-center justify-center text-2xl">📡</div>
+                <div>
+                    <span class="logo-font text-3xl font-bold">BCOS</span>
+                    <p class="text-slate-500 text-xs">Broadcasting Corporation of Oyo State</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-400">
+                <a href="#about" class="hover:text-yellow-400 transition">About</a>
+                <a href="#platforms" class="hover:text-yellow-400 transition">Platforms</a>
+                <a href="#solutions" class="hover:text-yellow-400 transition">Solutions</a>
+                <a href="#contact" class="hover:text-yellow-400 transition">Contact</a>
+                <a href="https://wa.me/2348039432707" target="_blank" class="hover:text-yellow-400 transition flex items-center gap-1"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-600 text-sm">
+            © 2026 BCOS — Broadcasting Corporation of Oyo State. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/2348039432707?text=Hello%20BCOS%2C%20I%20would%20like%20to%20advertise%20with%20you."
+   target="_blank" rel="noopener"
+   class="wa-btn fixed bottom-8 right-8 bg-green-500 hover:bg-green-600 w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl transition z-50 relative"
+   aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp text-white"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up text-sm"></i>
+</button>
+
+<!-- TOAST -->
+<div id="toast">✅ Message sent! We'll contact you shortly.</div>
+
+<script>
+    // Mobile menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('visible'), i * 80);
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Back to top
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+        backBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    // Form validation & WhatsApp redirect
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const company = document.getElementById('company');
+        const phone = document.getElementById('phone');
+        const message = document.getElementById('message');
+        const service = document.getElementById('service');
+        let valid = true;
+
+        document.querySelectorAll('.error-msg').forEach(el => el.classList.add('hidden'));
+
+        if (!company.value.trim()) {
+            company.nextElementSibling.classList.remove('hidden'); valid = false;
+        }
+        if (!phone.value.trim() || phone.value.trim().length < 7) {
+            phone.nextElementSibling.classList.remove('hidden'); valid = false;
+        }
+        if (!message.value.trim()) {
+            message.nextElementSibling.classList.remove('hidden'); valid = false;
+        }
+
+        if (!valid) return;
+
+        // Build WhatsApp message
+        const serviceLabel = service.options[service.selectedIndex]?.text || '';
+        const waText = encodeURIComponent(
+            `Hello BCOS 👋\n\nCompany: ${company.value}\nPhone: ${phone.value}\nService: ${serviceLabel}\n\nMessage:\n${message.value}`
+        );
+
+        // Show loading state
+        const btn = document.getElementById('submit-btn');
+        document.getElementById('btn-text').textContent = 'Sending...';
+        document.getElementById('btn-icon').className = 'fas fa-spinner fa-spin';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            // Open WhatsApp
+            window.open(`https://wa.me/2348012345678?text=${waText}`, '_blank');
+
+            // Reset btn
+            document.getElementById('btn-text').textContent = 'Send Message';
+            document.getElementById('btn-icon').className = 'fas fa-arrow-right';
+            btn.disabled = false;
+
+            // Show toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+
+            // Reset form
+            this.reset();
+        }, 800);
+    });
+</script>
+</body>
+</html>
