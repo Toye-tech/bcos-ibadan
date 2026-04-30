@@ -1,0 +1,1 @@
+web: gunicorn bcos_ibadan.wsgi:application
